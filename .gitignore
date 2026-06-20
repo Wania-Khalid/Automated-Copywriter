@@ -1,10 +1,8 @@
-# environment variables
-.env
-
-# python cache
+venv/
 __pycache__/
 *.pyc
-
-# virtual env
-venv/
-env/
+.env
+outputs/
+uploads/
+app.log
+output.csv
