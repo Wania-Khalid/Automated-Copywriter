@@ -28,17 +28,11 @@
             padding: 20px;
             margin-bottom: 20px;
             box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-            transition: transform 0.2s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-3px);
         }
 
         .top {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 10px;
         }
 
         .badge {
@@ -52,13 +46,11 @@
         .title {
             font-size: 18px;
             font-weight: bold;
-            color: #111827;
         }
 
         .section {
             margin-top: 10px;
             color: #374151;
-            line-height: 1.5;
         }
 
         .cta {
@@ -69,17 +61,6 @@
             padding: 8px 14px;
             border-radius: 8px;
             font-weight: bold;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 15px;
-        }
-
-        .meta {
-            font-size: 13px;
-            color: #6b7280;
         }
 
         .download {
@@ -108,35 +89,31 @@
     <h1>🚀 AI Copywriter Results</h1>
 
     <div class="download">
-        <a href="/download">⬇ Download CSV</a>
+        <a href="{{ download_link }}">⬇ Download CSV</a>
     </div>
 
-    <div class="grid">
+    {% for row in data %}
+    <div class="card">
 
-        {% for row in data %}
-        <div class="card">
-
-            <div class="top">
-                <div class="title">{{ row.headline }}</div>
-                <div class="badge">{{ row.platform }}</div>
-            </div>
-
-            <div class="meta">
-                Product: {{ row.product_name }} | Tone: {{ row.tone }}
-            </div>
-
-            <div class="section">
-                {{ row.body }}
-            </div>
-
-            <div class="cta">
-                {{ row.cta }}
-            </div>
-
+        <div class="top">
+            <div class="title">{{ row.headline }}</div>
+            <div class="badge">{{ row.platform }}</div>
         </div>
-        {% endfor %}
+
+        <div style="font-size:13px;color:#6b7280;">
+            Product: {{ row.product_name }} | Tone: {{ row.tone }}
+        </div>
+
+        <div class="section">
+            {{ row.body }}
+        </div>
+
+        <div class="cta">
+            {{ row.cta }}
+        </div>
 
     </div>
+    {% endfor %}
 
 </div>
 
